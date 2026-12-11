@@ -29,11 +29,11 @@ struct output_array {
 
 #define geti(inp) ((inp)->strs[(inp)->strptr][(inp)->ptr])
 #define peepi(inp) \
-   ((inp)->ptr + 1 >= MAX_STRARRAY ? \
+   ((inp)->ptr + 1 >= (MAX_STRARRAY - 1) ? \
     (inp)->strs[(inp)->strptr + 1][0] : \
     (inp)->strs[(inp)->strptr][(inp)->ptr + 1])
 #define nexti(inp) \
-   ((inp)->ptr + 1 >= MAX_STRARRAY ? \
+   ((inp)->ptr + 1 >= (MAX_STRARRAY - 1) ? \
     (inp)->strs[++(inp)->strptr][(inp)->ptr = 0] : \
     (inp)->strs[(inp)->strptr][++(inp)->ptr])
 
